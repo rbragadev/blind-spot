@@ -52,7 +52,7 @@ v15/
 
 - Paleta da v11: fundo `#07232C`, dourado `#C0964B`, creme `#E5E1D1`, rodapé `#104448`, botão em degradê `#008C57 → #00A96B`.
 - Fontes: Spectral (títulos) e Bricolage Grotesque (botões) via `next/font/google` em `ui.tsx`; Raleway vem do `app/layout.tsx`.
-- Recursos em `public/v15/` (usados pelas três versões), recortados dos fundos de `public/v11/`:
+- Recursos em `public/v15/` (compartilhados pelas três versões). Os fundos vêm de `public/v11/`; as fotos do "Quem conduz" são recortes sem fundo exportados do Figma (0,5×), cortados abaixo dos braços e com a base rente à imagem, para descer por trás da borda rasgada seguinte:
 
 | Arquivo | Origem | Uso |
 |---|---|---|
@@ -61,7 +61,9 @@ v15/
 | `paper.webp` | `bg_segunda_dobra_desktop.png` | textura das seções de papel |
 | `seal.webp` | idem, selo com fundo transparente | selo decorativo nas seções de papel (desktop) |
 | `torn-paper-to-dark.webp` / `torn-dark-to-paper.webp` | idem (o `dark-to-paper` tem a faixa escura transparente) | bordas rasgadas entre seções |
-| `ramon-bio.webp` | idem, Ramon recortado sem fundo (base rente à imagem) | bloco "Quem conduz"; desce por trás da borda rasgada seguinte |
+| `ramon-bio-v15.webp` | Figma "Agentes Divergentes", camada `DSC02659 2` (braços cruzados, sério) | "Quem conduz" da v15 |
+| `ramon-bio-v16.webp` | Figma, camada `DSC02656 2` (mão no queixo) | "Quem conduz" da v16 |
+| `ramon-bio-v17.webp` | Figma, camada `DSC02645 2` (sentado, de frente) | "Quem conduz" da v17 |
 | `depoimentos/opc-{31,33..38}.webp` | prints da página WordPress OPC V7 (500×1124, recomprimidos) | galerias de depoimentos |
 | `logo.svg` | `public/v11/logo.svg` | rodapé |
 
