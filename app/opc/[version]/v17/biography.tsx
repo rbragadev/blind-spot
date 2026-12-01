@@ -6,16 +6,16 @@ import { Container, DarkSection, Eyebrow, SERIF } from "./ui";
 export default function Biography() {
 	return (
 		<DarkSection id="quem-conduz" labelledBy="quem-conduz-titulo">
-			<Container className="grid items-end lg:grid-cols-2 lg:gap-[48px]">
-				<div className="relative order-2 -mx-6 -mb-[22px] mt-[24px] md:-mb-[46px] lg:order-1 lg:mx-0 lg:mt-0">
+			<Container className="grid items-end lg:grid-cols-[1.2fr_1fr] lg:gap-[40px]">
+				<div className="relative order-2 -mx-6 -mb-[22px] mt-[24px] md:-mb-[46px] lg:order-1 lg:mx-0 lg:mt-0 lg:pt-[56px]">
 					<img
-						src="/v15/ramon-bio.webp"
+						src="/v15/ramon-bio-v17.webp"
 						alt="Ramon Galimberti"
-						width={840}
-						height={864}
+						width={1100}
+						height={1043}
 						loading="lazy"
 						decoding="async"
-						className="mx-auto block h-auto w-full max-w-[620px]"
+						className="mx-auto block h-auto w-full max-w-[620px] lg:-ml-[4%] lg:w-[110%] lg:max-w-none"
 					/>
 				</div>
 

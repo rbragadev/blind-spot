@@ -7,15 +7,15 @@ export default function Biography() {
 	return (
 		<DarkSection id="quem-conduz" labelledBy="quem-conduz-titulo">
 			<Container className="grid items-end lg:grid-cols-2 lg:gap-[48px]">
-				<div className="relative order-2 -mx-6 -mb-[22px] mt-[24px] md:-mb-[46px] lg:order-1 lg:mx-0 lg:mt-0">
+				<div className="relative order-2 -mx-6 -mb-[22px] mt-[24px] md:-mb-[46px] lg:order-1 lg:mx-0 lg:mt-0 lg:pt-[56px]">
 					<img
-						src="/v15/ramon-bio.webp"
+						src="/v15/ramon-bio-v15.webp"
 						alt="Ramon Galimberti"
-						width={840}
-						height={864}
+						width={939}
+						height={1201}
 						loading="lazy"
 						decoding="async"
-						className="mx-auto block h-auto w-full max-w-[620px]"
+						className="mx-auto block h-auto w-full max-w-[500px]"
 					/>
 				</div>
 
