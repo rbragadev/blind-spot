@@ -50,7 +50,7 @@ export default function HeroSection({ title, checkoutUrl }: HeroSectionProps) {
 						Se você não identificar pelo menos um ponto cego, devolvemos 100%
 					</GuaranteeLine>
 
-					<CtaButton href={checkoutUrl} className="mt-[26px]">
+					<CtaButton href={checkoutUrl} className="mt-[26px] px-[14px]">
 						Quero descobrir para onde está indo o meu dinheiro
 					</CtaButton>
 				</div>

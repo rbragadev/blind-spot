@@ -45,7 +45,7 @@ v15/
 ### Dobras por versão
 
 - **v15 (B):** Topo → O problema → O que você leva + depoimentos → Quem conduz → Oferta e garantia → Dúvidas rápidas.
-- **v16 (C):** Topo → Não é falta de esforço → O que é o ponto cego + depoimentos → É para você se → Como é o dia → Quem conduz → Oferta + depoimentos online → Garantia e fechamento → Dúvidas.
+- **v16 (C):** Topo → Não é falta de esforço → O que é o ponto cego + depoimentos → É para você se → Como é o dia → Quem conduz → Oferta → Garantia e fechamento → Dúvidas.
 - **v17 (D):** Topo → A cena → Se melhorar, estraga + depoimentos → Quem conduz (1ª pessoa) → O dia e a oferta → A decisão e as dúvidas.
 
 ## Visual
@@ -62,9 +62,10 @@ v15/
 | `seal.webp` | idem, selo com fundo transparente | selo decorativo nas seções de papel (desktop) |
 | `torn-paper-to-dark.webp` / `torn-dark-to-paper.webp` | idem (o `dark-to-paper` tem a faixa escura transparente) | bordas rasgadas entre seções |
 | `ramon-bio.webp` | idem, Ramon recortado sem fundo (base rente à imagem) | bloco "Quem conduz"; desce por trás da borda rasgada seguinte |
-| `depoimentos/opc-{31,33..38}.webp` | prints da página WordPress OPC V7, reduzidos para 409×920 | galerias de depoimentos |
+| `depoimentos/opc-{31,33..38}.webp` | prints da página WordPress OPC V7 (500×1124, recomprimidos) | galerias de depoimentos |
 | `logo.svg` | `public/v11/logo.svg` | rodapé |
 
+- Depoimentos: no celular (<768px) um por vez, na largura do botão (limitado a 85% da altura da tela), com pontos indicando a posição; a partir de 768px, vários lado a lado com rolagem.
 - Responsivo: layout de celular até 1023px, desktop a partir de 1024px; o rodapé só vira três colunas a partir de 1024px. Testado em 1440, 1024, 768 e 390px: sem rolagem horizontal, sem sobreposição, CLS 0.
 - Títulos com `text-wrap: balance` e parágrafos/listas com `text-wrap: pretty` (no `PageShell`), para evitar palavra sozinha na última linha.
 - Desempenho: todas as imagens têm `width`/`height` (espaço reservado antes de carregar); a foto do topo do celular não é baixada no desktop (`<picture>`) e o selo não é baixado no celular (`loading="lazy"` + `hidden`).
@@ -79,14 +80,13 @@ v15/
 
 1. **"Como assisto?"** — v16: "Online e ao vivo. O acesso chega por e-mail e no grupo do WhatsApp." e v17: "Online e ao vivo." marcados como "a confirmar".
    Ao confirmar, ajuste `a` e remova `pending: true` em `fold/faq-section.tsx` (v16) e `fold/decision-faq-section.tsx` (v17).
-2. **Depoimentos "de quem assistiu online"** (v16, Dobra 7) — hoje repete as mesmas 7 imagens da Dobra 3. Se houver prints específicos, colocar em `public/v15/depoimentos/` e separar a lista em `config/testimonials-config.ts` da v16.
-3. **Checkout por variação** — com o mesmo link nas três, a separação de vendas depende das UTMs/`src`. Se houver links diferentes, trocar em `config/checkout-config.ts` de cada versão.
+2. **Checkout por variação** — com o mesmo link nas três, a separação de vendas depende das UTMs/`src`. Se houver links diferentes, trocar em `config/checkout-config.ts` de cada versão.
 
 ## Diferenças de forma em relação ao documento
 
 O texto é o do documento, com estas decisões tomadas na revisão:
 
-- **Removidos:** o vídeo "O Ponto Cego em 1 minuto" (v16) e a pergunta "Fica gravado?" (v15, v16, v17).
+- **Removidos:** o vídeo "O Ponto Cego em 1 minuto" (v16), a pergunta "Fica gravado?" (v15, v16, v17) e a galeria "depoimentos de quem assistiu online" da v16 (Dobra 7), que repetia as mesmas imagens da Dobra 3.
 - **v16, Dobra 2:** botão "Quero enxergar o meu" completado para "Quero enxergar o meu ponto cego".
 - **v17, Dobra 6:** só um botão, depois das dúvidas.
 

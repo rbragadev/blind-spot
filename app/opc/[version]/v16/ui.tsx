@@ -427,7 +427,37 @@ export function TestimonialsGallery({
 	title?: React.ReactNode;
 	tone?: "dark" | "paper";
 }) {
-	if (!images.length) return null;
+	const trackRef = React.useRef<HTMLDivElement>(null);
+	const [active, setActive] = React.useState(0);
+	const [failed, setFailed] = React.useState<ReadonlySet<string>>(new Set());
+	const shown = images.filter((src) => !failed.has(src));
+
+	const slides = () =>
+		Array.from(trackRef.current?.children ?? []) as HTMLElement[];
+
+	/* Celular: um depoimento por vez; os pontos acompanham a rolagem. */
+	const handleScroll = () => {
+		const track = trackRef.current;
+		const all = slides();
+		if (!track || !all.length) return;
+		const origin = all[0].offsetLeft;
+		let nearest = 0;
+		all.forEach((slide, i) => {
+			const d = Math.abs(slide.offsetLeft - origin - track.scrollLeft);
+			const best = Math.abs(all[nearest].offsetLeft - origin - track.scrollLeft);
+			if (d < best) nearest = i;
+		});
+		setActive(nearest);
+	};
+
+	const goTo = (i: number) => {
+		const track = trackRef.current;
+		const all = slides();
+		if (!track || !all[i]) return;
+		track.scrollTo({ left: all[i].offsetLeft - all[0].offsetLeft, behavior: "smooth" });
+	};
+
+	if (!shown.length) return null;
 	return (
 		<div className="w-full">
 			{title && (
@@ -441,28 +471,51 @@ export function TestimonialsGallery({
 					{title}
 				</p>
 			)}
-			<div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-[14px] overflow-x-auto px-6 pb-[10px] [scrollbar-width:thin] lg:mx-0 lg:scroll-px-0 lg:px-0">
-				{images.map((src, i) => (
-					<figure
+			<div
+				ref={trackRef}
+				onScroll={handleScroll}
+				className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-[14px] overflow-x-auto px-6 pb-[10px] [scrollbar-width:none] md:[scrollbar-width:thin] lg:mx-0 lg:scroll-px-0 lg:px-0"
+			>
+				{shown.map((src, i) => (
+					<div
 						key={src}
-						className="m-0 shrink-0 snap-start overflow-hidden rounded-[6px] border border-[#C0964B]/40 bg-[#0B2F38]"
+						className="flex w-full shrink-0 snap-center justify-center md:w-auto md:snap-start"
 					>
-						<img
-							src={src}
-							alt={`Depoimento ${i + 1} de participante do Ponto Cego`}
-							width={500}
-							height={1124}
-							loading="lazy"
-							decoding="async"
-							className="block aspect-[500/1124] h-[440px] w-auto max-w-none md:h-[460px]"
-							onError={(e) => {
-								(e.currentTarget.parentElement as HTMLElement).style.display =
-									"none";
-							}}
-						/>
-					</figure>
+						<figure className="m-0 overflow-hidden rounded-[6px] border border-[#C0964B]/40 bg-[#0B2F38]">
+							<img
+								src={src}
+								alt={`Depoimento ${i + 1} de participante do Ponto Cego`}
+								width={500}
+								height={1124}
+								loading="lazy"
+								decoding="async"
+								className="block aspect-[500/1124] h-[min(calc((100vw-48px)*2.248),85vh)] w-auto max-w-none supports-[height:100svh]:h-[min(calc((100vw-48px)*2.248),85svh)] md:h-[460px] md:supports-[height:100svh]:h-[460px]"
+								onError={() =>
+									setFailed((prev) => new Set(prev).add(src))
+								}
+							/>
+						</figure>
+					</div>
 				))}
 			</div>
+
+			{shown.length > 1 && (
+				<div className="mt-[16px] flex justify-center gap-[8px] md:hidden">
+					{shown.map((src, i) => (
+						<button
+							key={src}
+							type="button"
+							aria-label={`Ver depoimento ${i + 1} de ${shown.length}`}
+							aria-current={i === active}
+							onClick={() => goTo(i)}
+							className={cn(
+								"h-[8px] rounded-full transition-all",
+								i === active ? "w-[22px] bg-[#C0964B]" : "w-[8px] bg-[#C0964B]/35"
+							)}
+						/>
+					))}
+				</div>
+			)}
 		</div>
 	);
 }

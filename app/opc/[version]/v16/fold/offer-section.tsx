@@ -1,13 +1,6 @@
 "use client";
 
-import {
-	Container,
-	OfferCard,
-	PaperSection,
-	SERIF,
-	TestimonialsGallery,
-} from "../ui";
-import { TESTIMONIAL_IMAGES } from "../config/testimonials-config";
+import { Container, OfferCard, PaperSection, SERIF } from "../ui";
 
 /** Dobra 7 — Oferta */
 export default function OfferSection({ checkoutUrl }: { checkoutUrl: string }) {
@@ -35,10 +28,6 @@ export default function OfferSection({ checkoutUrl }: { checkoutUrl: string }) {
 						"Suporte durante o evento",
 					]}
 				/>
-
-				<div className="mt-[64px]">
-					<TestimonialsGallery tone="paper" images={TESTIMONIAL_IMAGES} />
-				</div>
 			</Container>
 		</PaperSection>
 	);

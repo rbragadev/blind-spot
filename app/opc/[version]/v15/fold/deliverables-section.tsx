@@ -36,11 +36,11 @@ export default function DeliverablesSection({
 					/>
 				</div>
 
-				<div className="mt-[44px]">
+				<div className="mt-[48px] flex justify-center md:mt-[56px]">
 					<CtaButton href={checkoutUrl}>Quero enxergar o meu ponto cego</CtaButton>
 				</div>
 
-				<div className="mt-[64px]">
+				<div className="mt-[64px] md:mt-[88px]">
 					<TestimonialsGallery images={TESTIMONIAL_IMAGES} />
 				</div>
 			</Container>

@@ -69,7 +69,7 @@ export default function IfItImprovesSection({
 					<TestimonialsGallery images={TESTIMONIAL_IMAGES} />
 				</div>
 
-				<div className="mt-[40px]">
+				<div className="mt-[56px] flex justify-center md:mt-[72px]">
 					<CtaButton href={checkoutUrl}>Quero descobrir meu ponto cego</CtaButton>
 				</div>
 			</Container>
