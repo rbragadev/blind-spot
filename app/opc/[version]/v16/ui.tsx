@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Spectral, Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 import { CalendarDays, Check, ShieldCheck } from "lucide-react";
 import {
 	Accordion,
@@ -11,19 +11,30 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-const spectral = Spectral({
-	subsets: ["latin"],
-	weight: ["400", "700"],
-	style: ["normal", "italic"],
+/*
+ * Fontes hospedadas no projeto (public/v15/fonts, subconjunto latino do Google Fonts).
+ * Evita baixar do Google Fonts durante o build: a resposta varia por região e
+ * já quebrou o deploy na Vercel ("An error occurred in `next/font`").
+ */
+const spectral = localFont({
+	src: [
+		{ path: "../../../../public/v15/fonts/spectral-400.woff2", weight: "400", style: "normal" },
+		{ path: "../../../../public/v15/fonts/spectral-400-italic.woff2", weight: "400", style: "italic" },
+		{ path: "../../../../public/v15/fonts/spectral-700.woff2", weight: "700", style: "normal" },
+		{ path: "../../../../public/v15/fonts/spectral-700-italic.woff2", weight: "700", style: "italic" },
+	],
 	display: "swap",
 	variable: "--font-spectral",
+	fallback: ["Georgia", "serif"],
 });
 
-const bricolage = Bricolage_Grotesque({
-	subsets: ["latin"],
-	weight: ["400", "700"],
+const bricolage = localFont({
+	src: "../../../../public/v15/fonts/bricolage-grotesque.woff2",
+	weight: "400 700",
+	style: "normal",
 	display: "swap",
 	variable: "--font-bricolage",
+	fallback: ["Arial", "sans-serif"],
 });
 
 /* Paleta herdada da v11 (referência visual) */
